@@ -1,0 +1,57 @@
+{
+  "name": "Cartothèque Kankyo",
+  "short_name": "Cartothèque",
+  "description": "Outil cartographique professionnel pour la création de cartes thématiques pour rapports d'étude (EIES, EIESA, audits environnementaux, hydraulique).",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0C1F1A",
+  "theme_color": "#047857",
+  "categories": [
+    "productivity",
+    "utilities",
+    "navigation"
+  ],
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nouvelle carte",
+      "short_name": "Nouvelle",
+      "description": "Démarrer une nouvelle carte",
+      "url": "/?action=new"
+    },
+    {
+      "name": "Bibliothèque de données",
+      "short_name": "Données",
+      "description": "Accéder à la bibliothèque de données",
+      "url": "/?action=library"
+    },
+    {
+      "name": "Mode mise en page",
+      "short_name": "Rapport",
+      "description": "Mise en page pour rapport",
+      "url": "/?action=print"
+    }
+  ]
+}

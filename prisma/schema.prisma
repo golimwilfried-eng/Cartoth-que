@@ -1,0 +1,72 @@
+// ============================================================
+// Prisma schema — Cartothèque Kankyo
+// ============================================================
+// Stores downloaded datasets (administrative boundaries, hydrology,
+// road networks, etc.) for offline / fast access during missions.
+// ============================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// A country or geographic region available for data download.
+model Country {
+  id        String   @id @default(cuid())
+  /// ISO 3166-1 alpha-3 code (e.g. "CIV", "FRA", "USA")
+  iso3      String   @unique
+  /// ISO 3166-1 alpha-2 code (e.g. "CI", "FR", "US")
+  iso2      String   @unique
+  /// Official country name in French
+  name      String
+  /// English name (for matching against external APIs)
+  nameEn    String
+  /// Approximate bounding box [west, south, east, north] in WGS84
+  bbox      String   // JSON string: "[w, s, e, n]"
+  /// Continent / region (e.g. "Afrique de l'Ouest")
+  region    String?
+  /// Datasets available for this country
+  datasets  Dataset[]
+  createdAt DateTime @default(now())
+}
+
+/// A downloaded dataset (one feature class for one country/area).
+model Dataset {
+  id          String   @id @default(cuid())
+  /// Human-readable name (e.g. "Limites administratives - Côte d'Ivoire")
+  name        String
+  /// Dataset kind: admin_boundaries, hydrology, roads, buildings, land_use,
+  /// elevation, protected_areas, population, climate
+  kind        String
+  /// Source: osm, gadm, gaul, naturalearth, geofabrik, custom_import
+  source      String
+  /// Original download URL (provenance tracking)
+  sourceUrl   String?
+  /// ISO3 of the country this dataset belongs to (or "GLOBAL" for worldwide)
+  countryIso3 String
+  /// Feature count
+  featureCount Int    @default(0)
+  /// Total size in bytes of the GeoJSON payload
+  sizeBytes   Int     @default(0)
+  /// Bounding box as JSON string "[w, s, e, n]"
+  bbox        String?
+  /// The actual GeoJSON FeatureCollection (can be large — SQLite handles it)
+  /// Stored as TEXT (JSON-serialized). For very large datasets, consider
+  /// external file storage with a path reference instead.
+  geojson      String
+  /// Date when the data was originally downloaded / last refreshed
+  downloadedAt DateTime @default(now())
+  /// Notes (e.g. "extracted from Geofabrik CIV shapefile, 2026-07")
+  notes        String?
+  country      Country  @relation(fields: [countryIso3], references: [iso3])
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([countryIso3])
+  @@index([kind])
+}
