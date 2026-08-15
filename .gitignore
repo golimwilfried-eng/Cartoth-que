@@ -52,7 +52,6 @@ prompt
 server.log
 # Skills directory
 /skills/
-
 # Cartothèque Kankyo — données locales et artefacts non versionnés
 /db/*.db
 /db/*.db-journal

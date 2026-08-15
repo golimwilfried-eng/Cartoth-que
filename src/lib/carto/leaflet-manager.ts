@@ -245,6 +245,8 @@ export class LeafletManager {
     });
     this.map.addControl(this.measureDrawControl);
     this.measureControlOnMap = true;
+
+    // ----- Annotations (markers, circles, freehand) -----
     this.annotationFeatureGroup = new L.FeatureGroup();
     this.map.addLayer(this.annotationFeatureGroup);
 

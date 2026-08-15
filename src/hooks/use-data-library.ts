@@ -51,6 +51,9 @@ export function useDataLibrary(opts: UseDataLibraryOptions = {}) {
   }, [opts.countryIso3, opts.kind]);
 
   useEffect(() => {
+    // Récupération au montage / changement de paramètres (pays, type) :
+    // schéma standard "fetch au changement de dépendance", gardé par [refresh].
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
   }, [refresh]);
 
@@ -81,6 +84,9 @@ export function useStoredDatasetsByKind(kind: string) {
   }, [kind]);
 
   useEffect(() => {
+    // Récupération au montage / changement de paramètres (pays, type) :
+    // schéma standard "fetch au changement de dépendance", gardé par [refresh].
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refresh();
   }, [refresh]);
 
