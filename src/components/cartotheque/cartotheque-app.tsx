@@ -92,6 +92,7 @@ export function CartothequeApp() {
               size="sm"
               onClick={toggleSidebar}
               aria-label={sidebarOpen ? "Masquer le panneau" : "Afficher le panneau"}
+              title={sidebarOpen ? "Masquer le panneau" : "Afficher le panneau"}
             >
               {sidebarOpen ? (
                 <PanelLeftClose className="h-4 w-4" />

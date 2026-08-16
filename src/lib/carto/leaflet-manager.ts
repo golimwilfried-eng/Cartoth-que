@@ -134,6 +134,7 @@ export class LeafletManager {
       {
         attribution: BASE_LAYERS.osm.attribution,
         maxZoom: BASE_LAYERS.osm.maxZoom,
+        crossOrigin: true,
       }
     ).addTo(this.map);
 
@@ -487,6 +488,7 @@ export class LeafletManager {
     this.baseLayerInstance = L.tileLayer(cfg.url, {
       attribution: cfg.attribution,
       maxZoom: cfg.maxZoom,
+      crossOrigin: true,
     }).addTo(this.map);
     // ensure it's the bottom layer
     this.baseLayerInstance.bringToBack();
@@ -1173,7 +1175,19 @@ export class LeafletManager {
 
       return canvas.toDataURL("image/png");
     } catch (err) {
+      // Les fonds de carte qui n'autorisent pas la lecture cross-origin
+      // (OpenStreetMap standard, OpenTopoMap) "teintent" le canvas : la
+      // capture pixel par pixel devient impossible pour ces sources,
+      // contrairement au fond Satellite (Esri) qui l'autorise.
+      const isSecurityError =
+        err instanceof DOMException && err.name === "SecurityError";
       console.error("Snapshot capture failed:", err);
+      if (isSecurityError) {
+        throw new Error(
+          "Ce fond de carte ne permet pas la capture d'image (restriction de sécurité du navigateur). " +
+          "Passez sur le fond « Satellite », ou utilisez plutôt le panneau Impression (Imprimer / Exporter en PDF), qui fonctionne avec tous les fonds de carte."
+        );
+      }
       return null;
     }
   }

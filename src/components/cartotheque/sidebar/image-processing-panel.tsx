@@ -53,16 +53,20 @@ export function ImageProcessingPanel({ managerRef }: Props) {
 
   async function handleSnapshot() {
     pushToast("info", "Capture de la vue courante en cours…");
-    const dataUrl = await managerRef.current?.captureSnapshot();
-    if (!dataUrl) {
-      pushToast("error", "Échec de la capture. Réessayez.");
-      return;
+    try {
+      const dataUrl = await managerRef.current?.captureSnapshot();
+      if (!dataUrl) {
+        pushToast("error", "Échec de la capture. Réessayez.");
+        return;
+      }
+      // Convert data URL to blob and download
+      const res = await fetch(dataUrl);
+      const blob = await res.blob();
+      downloadBlob(blob, `cartotheque-snapshot-${Date.now()}.png`, "image/png");
+      pushToast("success", "Capture PNG téléchargée.");
+    } catch (err) {
+      pushToast("error", err instanceof Error ? err.message : "Échec de la capture.");
     }
-    // Convert data URL to blob and download
-    const res = await fetch(dataUrl);
-    const blob = await res.blob();
-    downloadBlob(blob, `cartotheque-snapshot-${Date.now()}.png`, "image/png");
-    pushToast("success", "Capture PNG téléchargée.");
   }
 
   function handleReset() {
